@@ -1,0 +1,24 @@
+import List from './List';
+
+const sizes = ['tiny', 'small', 'medium', 'large', 'huge'];
+const colors = [
+  'navy','blue','aqua','teal','olive','green','lime','yellow',
+  'orange','red','maroon','fuchsia','purple','silver','gray','black'
+];
+const fruits = [
+  'apple','banana','watermelon','orange','peach',
+  'tangerine','pear','kiwi','mango','pineapple'
+];
+
+const items = sizes.flatMap(size =>
+  fruits.flatMap(fruit =>
+    colors.map(color => ({
+      name: `${size} ${color} ${fruit}`,
+      color
+    }))
+  )
+);
+
+export default function App() {
+  return <List items={items} />;
+}
